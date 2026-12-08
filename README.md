@@ -1,6 +1,6 @@
-# Signal Lane Operations Console
+# Event Noti Workspace
 
-An operations frontend for catalog, orders, payments, notifications, and service health.
+An evolving frontend for the event-notification platform. It separates working integrations from planned notification operations instead of presenting invented metrics as live data.
 
 ## Stack
 
@@ -9,7 +9,7 @@ An operations frontend for catalog, orders, payments, notifications, and service
 - Lucide icons
 - CSS design tokens and responsive layouts
 
-The overview dashboard still uses local fixture data. The catalog screen calls the browser-only `GET /bff/catalog/products` gateway route after checking `GET /bff/session`. It shows loading, empty, unauthorized, forbidden, and unavailable states and never silently replaces a failed API response with fixture products. Sign-in uses the gateway's OIDC authorization-code flow; sign-out posts the session's CSRF token. No bearer or refresh token is stored in the browser.
+The Pulse screen is an explicitly labeled architecture preview, not telemetry. Catalog is the current live screen: it calls `GET /bff/catalog/products` after checking `GET /bff/session`. It shows loading, empty, unauthorized, forbidden, and unavailable states and never silently substitutes fixture products. Sign-in uses the Gateway's OIDC authorization-code flow; sign-out posts the session's CSRF token. No bearer or refresh token is stored in the browser.
 
 ## Run locally
 
@@ -30,8 +30,9 @@ npm run lint
 npm test
 ```
 
-## Design choices
+## Design direction
 
-- Dense but calm operational dashboard with a warm neutral canvas, pine action colour, and meaningful status colour.
-- Keyboard-accessible buttons, labelled search, skip link, visible focus states, responsive table handling, and reduced-motion support.
+- Event-delivery workspace rather than a generic commerce-admin dashboard: a dark signal map, editorial typography, acid-lime accents, and a clear live-versus-planned boundary.
+- No fictitious order tables, revenue charts, user names, delivery counts, or health status.
+- Keyboard-accessible navigation, skip link, visible focus states, responsive catalog table, and reduced-motion support.
 - No browser-stored bearer tokens and no API fields inferred beyond the existing project contracts.
