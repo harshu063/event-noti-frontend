@@ -48,7 +48,7 @@ export function parseCatalog(value: unknown): CatalogProduct[] {
 export async function fetchCatalog(fetcher: typeof fetch = fetch, signal?: AbortSignal): Promise<CatalogProduct[]> {
   let response: Response
   try {
-    response = await fetcher('/api/v1/products', {
+    response = await fetcher('/bff/catalog/products', {
       method: 'GET',
       credentials: 'same-origin',
       headers: { Accept: 'application/json' },

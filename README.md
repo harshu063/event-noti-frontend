@@ -9,7 +9,7 @@ An operations frontend for catalog, orders, payments, notifications, and service
 - Lucide icons
 - CSS design tokens and responsive layouts
 
-The overview dashboard still uses local fixture data. The catalog screen calls the real `GET /api/v1/products` gateway route and shows loading, empty, unauthorized, forbidden, and unavailable states. It never silently replaces a failed API response with fixture products.
+The overview dashboard still uses local fixture data. The catalog screen calls the browser-only `GET /bff/catalog/products` gateway route after checking `GET /bff/session`. It shows loading, empty, unauthorized, forbidden, and unavailable states and never silently replaces a failed API response with fixture products. Sign-in uses the gateway's OIDC authorization-code flow; sign-out posts the session's CSRF token. No bearer or refresh token is stored in the browser.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Vite proxies `/api` to `http://localhost:8080` in development. Set `GATEWAY_TARGET` to override that target. Production hosting must provide a same-origin `/api` reverse proxy. The gateway currently requires `catalog.read`; the browser BFF/session is not yet implemented, so a normal browser session will receive `401` until that boundary is in place. No bearer token is kept in browser storage.
+Vite proxies `/api`, `/bff`, `/oauth2`, and `/login` to `http://localhost:8080` in development. Set `GATEWAY_TARGET` to override that target. Production hosting must provide a same-origin reverse proxy for these paths. Set `BROWSER_SESSION_ENABLED=true` and matching `AUTH_OIDC_CLIENT_SECRET` on the gateway, and `AUTH_BOOTSTRAP_CLIENT_ENABLED=true` with the same secret on AuthenticationService. Local HTTP development additionally requires `BROWSER_COOKIE_SECURE=false`; keep the default secure cookie in HTTPS deployments. The gateway callback is `http://localhost:8080/login/oauth2/code/platform-bff` in local development.
 
 The current list DTO has no reliable currency and the endpoint has no pagination. For that reason, the catalog screen shows product identity and description, not a guessed price or a production-scale catalog search.
 

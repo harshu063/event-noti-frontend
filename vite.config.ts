@@ -10,6 +10,18 @@ export default defineConfig({
         target: process.env.GATEWAY_TARGET || 'http://localhost:8080',
         changeOrigin: true,
       },
+      '/bff': {
+        target: process.env.GATEWAY_TARGET || 'http://localhost:8080',
+        changeOrigin: true,
+      },
+      '/oauth2': {
+        target: process.env.GATEWAY_TARGET || 'http://localhost:8080',
+        changeOrigin: true,
+      },
+      '/login': {
+        target: process.env.GATEWAY_TARGET || 'http://localhost:8080',
+        changeOrigin: true,
+      },
     },
   },
 })
