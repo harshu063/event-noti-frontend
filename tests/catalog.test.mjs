@@ -20,7 +20,7 @@ test('uses the same-origin gateway path and includes the browser session', async
       headers: { 'content-type': 'application/json' },
     })
   })
-  assert.equal(request.url, '/api/v1/products')
+  assert.equal(request.url, '/bff/catalog/products')
   assert.equal(request.options.credentials, 'same-origin')
   assert.equal(request.options.headers.Accept, 'application/json')
   assert.equal(products[0].title, 'Desk')
